@@ -1,0 +1,14 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: compose-web
+    ports:
+      - "8086:80"
+    volumes:
+      - ./website:/usr/share/nginx/html
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
